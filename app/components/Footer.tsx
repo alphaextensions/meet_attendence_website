@@ -8,9 +8,15 @@ export default function Footer() {
               <span className="brand-mark"></span>
               <span>Trackr</span>
             </div>
-            <p className="foot-tag">
-              Automatic attendance for video meetings. Built for teachers, team
-              leads, and anyone who keeps a roster.
+            <p
+              style={{
+                color: "var(--ink-2)",
+                margin: "14px 0 0",
+                maxWidth: "32ch",
+              }}
+            >
+              A small, quiet attendance tool for the people who do the
+              showing-up work.
             </p>
           </div>
           <div>
@@ -20,10 +26,10 @@ export default function Footer() {
                 <a href="#features">Features</a>
               </li>
               <li>
-                <a href="#exports">Exports</a>
+                <a href="#how">How it works</a>
               </li>
               <li>
-                <a href="#privacy">Privacy</a>
+                <a href="#faq">FAQ</a>
               </li>
               <li>
                 <a href="#">Changelog</a>
@@ -31,27 +37,27 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h5>Resources</h5>
+            <h5>Made for</h5>
             <ul>
               <li>
-                <a href="#">Docs</a>
+                <a href="#">Teachers</a>
               </li>
               <li>
-                <a href="#faq">FAQ</a>
+                <a href="#">Course creators</a>
               </li>
               <li>
-                <a href="#">Issues</a>
+                <a href="#">Therapists</a>
               </li>
               <li>
-                <a href="#">Roadmap</a>
+                <a href="#">Coaches</a>
               </li>
             </ul>
           </div>
           <div>
-            <h5>Contact</h5>
+            <h5>Talk to us</h5>
             <ul>
               <li>
-                <a href="#">Email support</a>
+                <a href="#">Email</a>
               </li>
               <li>
                 <a href="#">Report a bug</a>
@@ -63,8 +69,8 @@ export default function Footer() {
           </div>
         </div>
         <div className="foot-bar">
-          <span>© 2026 Trackr · independent project</span>
-          <span>v3.3.0 · APR 22 2026</span>
+          <span>© 2026 Trackr — a small good thing</span>
+          <span>made with care · v3.3</span>
         </div>
       </div>
     </footer>

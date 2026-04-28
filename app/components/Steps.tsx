@@ -1,100 +1,44 @@
 export default function Steps() {
   return (
-    <section id="how">
+    <section id="how" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="section-head">
-          <div>
-            <div className="kicker">Three steps · under 30 seconds</div>
-            <h2>Install once. Forget it exists.</h2>
-          </div>
+          <div className="kicker">three steps · about 30 seconds</div>
+          <h2>
+            It&apos;s almost <em>too easy.</em>
+          </h2>
           <p>
-            Trackr runs quietly in the background of every meeting. The only
-            time you open it is when someone asks who showed up.
+            No accounts. No setup. No &ldquo;ask IT first.&rdquo; You install
+            it, you forget it&apos;s there, and the data just appears.
           </p>
         </div>
-        <div className="steps">
+
+        <div className="how-grid">
           <div className="step">
-            <div className="num">01 / INSTALL</div>
-            <h3>Add Trackr to your browser</h3>
+            <div className="badge">i</div>
+            <span className="arrow-text">→ then</span>
+            <h3>Install</h3>
             <p>
-              One click from the store. No sign-up, no workspace setup, no
-              admin approval.
+              One click from the Chrome store. No login, no email, no
+              permissions to argue about.
             </p>
-            <div className="visual">
-              <div className="line">
-                <b>trackr.crx</b>
-                <span>131 KB</span>
-              </div>
-              <div className="line">
-                <span>permissions</span>
-                <span className="t">meet.google.com</span>
-              </div>
-              <div className="line">
-                <span>status</span>
-                <span className="t">● active</span>
-              </div>
-              <div className="line">
-                <span>account</span>
-                <span>—</span>
-              </div>
-            </div>
           </div>
           <div className="step">
-            <div className="num">02 / JOIN</div>
-            <h3>Start your meeting normally</h3>
+            <div className="badge">ii</div>
+            <span className="arrow-text">→ then</span>
+            <h3>Just teach</h3>
             <p>
-              Trackr stamps every join, leave, rejoin and chat message the
-              instant it happens.
+              Open Meet like you always do. Trackr quietly logs every join,
+              leave, rejoin and late arrival.
             </p>
-            <div className="visual">
-              <div className="line">
-                <span>09:00:00</span>
-                <b>Amara joined</b>
-              </div>
-              <div className="line">
-                <span>09:00:12</span>
-                <b>Dev joined</b>
-              </div>
-              <div className="line">
-                <span>09:04:23</span>
-                <span className="t">Priya joined (late)</span>
-              </div>
-              <div className="line">
-                <span>09:14:02</span>
-                <span>Hana left</span>
-              </div>
-              <div className="line">
-                <span>09:16:41</span>
-                <span>Marcus rejoined</span>
-              </div>
-            </div>
           </div>
           <div className="step">
-            <div className="num">03 / EXPORT</div>
-            <h3>Hand over the report</h3>
-            <p>CSV, PDF, Excel, Sheets or email — pick a format, click once, done.</p>
-            <div className="visual">
-              <div className="line">
-                <b>standup_2026-04-22.csv</b>
-                <span>→</span>
-              </div>
-              <div className="line">
-                <b>standup_2026-04-22.pdf</b>
-                <span>→</span>
-              </div>
-              <div className="line">
-                <b>standup_2026-04-22.xls</b>
-                <span>→</span>
-              </div>
-              <div className="line">
-                <span>→ Google Sheets</span>
-                <span className="t">open</span>
-              </div>
-              <div className="line">
-                <span>→ Email</span>
-                <span className="t">send</span>
-              </div>
-            </div>
+            <div className="badge">iii</div>
+            <h3>Hand it over</h3>
+            <p>
+              When someone asks who showed up, click once and pick a format.
+              CSV, PDF, Sheets — your choice.
+            </p>
           </div>
         </div>
       </div>

@@ -1,216 +1,149 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-function formatTime(t: number) {
-  const h = String(Math.floor(t / 3600)).padStart(2, "0");
-  const m = String(Math.floor((t % 3600) / 60)).padStart(2, "0");
-  const s = String(t % 60).padStart(2, "0");
-  return `${h}:${m}:${s}`;
-}
+const CHROME_URL =
+  "https://chromewebstore.google.com/detail/trackr-meet-attendance-tr/kpoenffbfhbnabeibidmmiagjmopeajk";
 
 export default function Hero() {
-  const [elapsed, setElapsed] = useState(23 * 60 + 41);
-
-  useEffect(() => {
-    const id = setInterval(() => setElapsed((t) => t + 1), 1000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <header className="hero">
       <div className="wrap hero-grid">
         <div>
-          <span className="eyebrow">
-            <span className="dot"></span>v3.3 · no account · free forever
-          </span>
+          <span className="eyebrow">free, forever · no sign-up</span>
           <h1>
-            Meet attendance, <em>tracked the second you join.</em>
+            Finally, attendance{" "}
+            <span className="underline">
+              takes itself.
+              <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+                <path
+                  d="M2 8 Q 50 2, 100 6 T 198 5"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            <br />
+            <em>You teach.</em> <em>You coach.</em> <em>You lead.</em>
           </h1>
           <p className="lede">
-            Trackr quietly logs every join, leave, rejoin and late arrival in
-            your video meetings — then hands you a clean report in five formats.
-            No accounts, no cloud, no setup.
+            Trackr is a tiny browser add-on that quietly notes who showed up
+            to your Google Meet — when they joined, when they left, who was
+            late, who&apos;s been slipping. So you can stop chasing names and
+            get back to your people.
           </p>
           <div className="hero-cta">
             <a
-              className="btn btn-primary"
-              href="https://chromewebstore.google.com/detail/trackr-meet-attendance-tr/kpoenffbfhbnabeibidmmiagjmopeajk"
+              className="btn btn-marker"
+              href={CHROME_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Add to browser <span className="arrow">→</span>
+              Add to Chrome — free →
             </a>
-            <a className="btn btn-ghost" href="#how">
-              See a sample report
+            <a className="btn btn-ghost" href="#stories">
+              See how teachers use it
             </a>
           </div>
-          <div className="hero-meta">
+          <div className="hero-mini">
             <span>
-              <span className="check">✓</span> 100% free
+              <span className="star">★</span> Loved by 12k+ educators
             </span>
             <span>
-              <span className="check">✓</span> Works offline
+              <span className="star">★</span> Works in 17 languages
             </span>
             <span>
-              <span className="check">✓</span> 17 languages
+              <span className="star">★</span> Zero setup
             </span>
           </div>
         </div>
 
-        <div className="mock-wrap">
-          <div className="mock-scene" id="heroMock">
-            <div className="mock-chrome">
-              <span className="dot"></span>
-              <span className="dot"></span>
-              <span className="dot"></span>
-              <span className="url">meet.google.com/abc-defg-hij</span>
+        <div style={{ position: "relative" }}>
+          <div className="clipboard">
+            <div className="clip-head">
+              <div className="title">Tuesday Cohort</div>
+              <div className="date">Apr 22 · 9am</div>
             </div>
-            <div className="mock-body">
-              <div className="mock-meet" aria-label="Video call placeholder">
-                <div className="tile spk">
-                  <span className="name">Amara O.</span>
-                </div>
-                <div className="tile">
-                  <span className="name">Dev K.</span>
-                </div>
-                <div className="tile">
-                  <span className="name">Priya S.</span>
-                </div>
-                <div className="tile">
-                  <span className="name">Marcus T.</span>
-                </div>
-                <div className="tile">
-                  <span className="name">Hana R.</span>
-                </div>
-                <div className="tile">
-                  <span className="name">Lev W.</span>
-                </div>
+
+            <div className="clip-row">
+              <div className="tick checked"></div>
+              <div className="clip-name">
+                Maya Patel <small>joined right on time</small>
               </div>
-              <div className="panel">
-                <div className="panel-head">
-                  <div className="title">
-                    Trackr <small>· Monday Standup</small>
-                  </div>
-                  <div className="panel-tabs">
-                    <span className="on">Attendance</span>
-                    <span>Chat</span>
-                  </div>
-                </div>
-                <div className="live-bar">
-                  <span className="rec">RECORDING</span>
-                  <span className="elapsed">{formatTime(elapsed)}</span>
-                </div>
-                <div className="roster">
-                  <div className="row">
-                    <div className="avi">AO</div>
-                    <div className="who">
-                      <span className="name">Amara Okonkwo</span>
-                      <span className="chip ok">Present</span>
-                    </div>
-                    <div className="meta">
-                      <b>23:41</b>
-                      <br />
-                      joined 09:00
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="avi">DK</div>
-                    <div className="who">
-                      <span className="name">Dev Kapoor</span>
-                      <span className="chip ok">Present</span>
-                    </div>
-                    <div className="meta">
-                      <b>23:41</b>
-                      <br />
-                      joined 09:00
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="avi">PS</div>
-                    <div className="who">
-                      <span className="name">Priya Sharma</span>
-                      <span className="chip late">Late 4m</span>
-                    </div>
-                    <div className="meta">
-                      <b>19:38</b>
-                      <br />
-                      joined 09:04
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="avi">MT</div>
-                    <div className="who">
-                      <span className="name">Marcus Tan</span>
-                      <span className="chip ok">Present</span>
-                    </div>
-                    <div className="meta">
-                      <b>23:12</b>
-                      <br />
-                      rejoined ×1
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="avi">HR</div>
-                    <div className="who">
-                      <span className="name">Hana Rahman</span>
-                      <span className="chip left">Left</span>
-                    </div>
-                    <div className="meta">
-                      <b>14:02</b>
-                      <br />
-                      left 09:14
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="avi" style={{ color: "var(--danger)" }}>
-                      FF
-                    </div>
-                    <div className="who">
-                      <span
-                        className="name"
-                        style={{ color: "var(--ink-3)" }}
-                      >
-                        Fireflies.ai Notetaker
-                      </span>
-                      <span className="chip bot">Bot · filtered</span>
-                    </div>
-                    <div className="meta">—</div>
-                  </div>
-                </div>
-                <div className="panel-foot">
-                  <span>6 present · 1 absent</span>
-                  <span className="export">Export ↓</span>
-                </div>
+              <div className="clip-time">9:00</div>
+            </div>
+            <div className="clip-row">
+              <div className="tick checked"></div>
+              <div className="clip-name">
+                Jaden Brooks <small>full session</small>
               </div>
+              <div className="clip-time">9:00</div>
+            </div>
+            <div className="clip-row">
+              <div className="tick late"></div>
+              <div className="clip-name">
+                Sofia Reyes <small>4 mins late, again</small>
+              </div>
+              <div className="clip-time late">9:04</div>
+            </div>
+            <div className="clip-row">
+              <div className="tick checked"></div>
+              <div className="clip-name">
+                Amir Khalil <small>came back from break</small>
+              </div>
+              <div className="clip-time">9:00 · rejoin</div>
+            </div>
+            <div className="clip-row">
+              <div className="tick absent"></div>
+              <div
+                className="clip-name"
+                style={{ opacity: 0.7, textDecoration: "line-through" }}
+              >
+                Olivia Tan
+              </div>
+              <div className="clip-time absent">absent</div>
+            </div>
+            <div className="clip-row">
+              <div className="tick checked"></div>
+              <div className="clip-name">
+                Ravi Sharma <small>quiet but here</small>
+              </div>
+              <div className="clip-time">9:01</div>
+            </div>
+
+            <div className="clip-foot">
+              <span>5 of 6 here today</span>
+              <span className="pill">83% attendance</span>
             </div>
           </div>
 
-          <div className="float-note" aria-hidden="true">
-            <div>
-              <div style={{ color: "var(--ink-3)", fontSize: 10 }}>
-                ATTENDANCE
-              </div>
-              <b>88%</b>
-            </div>
-            <div className="bar">
-              <i></i>
-            </div>
+          <svg
+            className="scribble"
+            viewBox="0 0 130 80"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M10 60 Q 30 20, 70 30 T 120 20" />
+            <path d="M115 15 L 122 22 L 110 24" />
+          </svg>
+
+          <div className="sticky">
+            Sofia&apos;s been late
+            <br />3 weeks in a row 🤔
+            <br />— check in?
           </div>
         </div>
       </div>
 
-      <div className="wrap proof">
-        <div className="proof-label">
-          Built for people who actually need the numbers
-        </div>
-        <div className="proof-row">
-          <div className="slot">TEACHERS</div>
-          <div className="slot">TEAM LEADS</div>
-          <div className="slot">HR / PEOPLE</div>
-          <div className="slot">PROFESSORS</div>
-          <div className="slot">TRAINING</div>
-          <div className="slot">PMO</div>
+      <div className="who-strip">
+        <div className="wrap who-row">
+          <span className="word">teachers</span>
+          <span className="word">coaches</span>
+          <span className="word">therapists</span>
+          <span className="word">team leads</span>
+          <span className="word">course creators</span>
+          <span className="word">community organizers</span>
         </div>
       </div>
     </header>

@@ -1,62 +1,80 @@
 export default function Privacy() {
   return (
-    <section id="privacy" style={{ paddingTop: 0 }}>
+    <section style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <div className="privacy-strip">
+        <div className="privacy">
           <div>
             <div
               className="kicker"
               style={{
-                fontFamily: "var(--font-geist-mono), monospace",
-                fontSize: 11,
-                color: "var(--ink-3)",
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                marginBottom: 14,
+                fontFamily: "var(--font-caveat), cursive",
+                fontSize: 22,
+                color: "var(--marker-ink)",
+                display: "inline-block",
+                transform: "rotate(-1deg)",
               }}
             >
-              Privacy-first architecture
+              a small but important promise
             </div>
-            <h2>Your attendance data never leaves your browser.</h2>
+            <h2>
+              Your data <em>never leaves your laptop.</em>
+            </h2>
             <p>
-              Zero network requests. Zero accounts. Zero telemetry. Everything
-              Trackr knows about your meetings lives in local storage on your
-              device — and nowhere else.
+              No accounts. No cloud. No analytics pixels. No &ldquo;we just
+              send a little something to our servers.&rdquo; Trackr stores
+              everything locally, in your browser. If you uninstall, the data
+              goes with it.
             </p>
-            <div className="pills">
-              <span className="pill">no cloud</span>
-              <span className="pill">no accounts</span>
-              <span className="pill">no analytics</span>
-              <span className="pill">no telemetry</span>
-              <span className="pill">no tracking pixels</span>
-              <span className="pill">works offline</span>
-            </div>
+            <p
+              style={{
+                fontFamily: "var(--font-caveat), cursive",
+                fontSize: 22,
+                color: "var(--marker-ink)",
+                margin: 0,
+                maxWidth: "none",
+              }}
+            >
+              — and yes, that&apos;s the whole pitch.
+            </p>
           </div>
-          <div className="net-viz" aria-label="Network log demonstration">
-            <span className="log">$ monitor trackr --outbound</span>
-            <br />
-            <span className="log">listening on all interfaces…</span>
-            <br />
-            <br />
-            <span className="log">[09:00:01]</span> meeting joined —{" "}
-            <b>indexedDB.write</b> <span className="ok">OK</span>
-            <br />
-            <span className="log">[09:00:01]</span> outbound request
-            ………………… <span className="ok">none</span>
-            <br />
-            <span className="log">[09:04:23]</span> late arrival stored
-            ………………… <span className="ok">local</span>
-            <br />
-            <span className="log">[09:24:00]</span> export.csv generated
-            …………… <span className="ok">local</span>
-            <br />
-            <span className="log">[09:24:00]</span> outbound request
-            ………………… <span className="ok">none</span>
-            <br />
-            <br />
-            <span className="log">— 24 min elapsed, </span>
-            <b>0 bytes</b>
-            <span className="log"> sent to any server —</span>
+          <div className="promise">
+            <div className="row">
+              <div className="ic">✓</div>
+              <div>
+                <b>Local-only by design</b>
+                <span>
+                  Stored in your browser. Not on any server. Not even ours.
+                </span>
+              </div>
+            </div>
+            <div className="row">
+              <div className="ic">✓</div>
+              <div>
+                <b>No accounts, no signup</b>
+                <span>
+                  You install. You use. There&apos;s no email field anywhere.
+                </span>
+              </div>
+            </div>
+            <div className="row">
+              <div className="ic x">✕</div>
+              <div>
+                <b>No tracking pixels</b>
+                <span>
+                  No GA, no Mixpanel, no Segment, no &ldquo;anonymous&rdquo;
+                  pings.
+                </span>
+              </div>
+            </div>
+            <div className="row">
+              <div className="ic x">✕</div>
+              <div>
+                <b>No audio or video access</b>
+                <span>
+                  We only see the participant list — same as you do on screen.
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>

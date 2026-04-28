@@ -1,25 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Instrument_Serif, Caveat } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-geist",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-geist-mono",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Trackr — Meet attendance, tracked automatically",
+  title: "Trackr — finally, attendance takes itself",
   description:
-    "Trackr quietly logs every join, leave, rejoin and late arrival in your video meetings — then hands you a clean report in five formats. No accounts, no cloud, no setup.",
+    "A small browser add-on that quietly notes who showed up to your Google Meet — joins, leaves, late arrivals, drift. Built for teachers, coaches, therapists, and anyone who keeps a roster.",
 };
 
 export default function RootLayout({
@@ -28,7 +36,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${instrumentSerif.variable} ${caveat.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

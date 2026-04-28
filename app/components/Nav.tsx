@@ -7,23 +7,20 @@ export default function Nav() {
           <span>Trackr</span>
         </div>
         <div className="nav-links">
+          <a href="#who">Who it&apos;s for</a>
           <a href="#how">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#exports">Exports</a>
-          <a href="#privacy">Privacy</a>
+          <a href="#features">What you get</a>
+          <a href="#stories">Stories</a>
           <a href="#faq">FAQ</a>
         </div>
-        <div className="nav-cta">
-          <a className="btn btn-ghost" href="#docs">Docs</a>
-          <a
-            className="btn btn-primary"
-            href="https://chromewebstore.google.com/detail/trackr-meet-attendance-tr/kpoenffbfhbnabeibidmmiagjmopeajk"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Add to browser <span className="arrow">→</span>
-          </a>
-        </div>
+        <a
+          className="btn btn-marker"
+          href="https://chromewebstore.google.com/detail/trackr-meet-attendance-tr/kpoenffbfhbnabeibidmmiagjmopeajk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Chrome — free
+        </a>
       </div>
     </nav>
   );

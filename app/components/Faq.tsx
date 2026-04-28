@@ -1,89 +1,62 @@
+interface FaqItem {
+  q: string;
+  a: string;
+  open?: boolean;
+}
+
+const items: FaqItem[] = [
+  {
+    open: true,
+    q: "Wait — really free?",
+    a: "Really, actually, completely free. No trial, no premium tier, no “free for 30 days.” It's a side-project built by one developer who got tired of taking attendance manually. The only “catch” is that support is best-effort email.",
+  },
+  {
+    q: "Do my students/clients/team get notified?",
+    a: "Trackr only sees what's on screen — the same participant list anyone in the meeting can see. It doesn't notify anyone. That said, we recommend telling your group you're keeping attendance, just like you would in a physical room.",
+  },
+  {
+    q: "Can I edit the attendance after the meeting?",
+    a: "Yes. Rename meetings (“abc-defg-hij” → “Tuesday Cohort”), correct typos in names, mark someone as present if they joined by phone, add a note. Your edits live alongside the raw log — nothing destructive.",
+  },
+  {
+    q: "Will it work for a class of 50? Of 200?",
+    a: "Yep. Trackr scales to whatever Meet does. Big lectures, small group therapy, all-hands of 300 — same experience, same export.",
+  },
+  {
+    q: "What about other meeting tools — Zoom, Teams?",
+    a: "Today, Trackr is Google Meet only. Zoom and Teams are on the roadmap — drop a vote on the issues page for whichever you'd want next.",
+  },
+  {
+    q: "I'm a therapist. Is this HIPAA-compliant?",
+    a: "Trackr doesn't transmit, store, or process any PHI on our end — there is no “our end.” Everything stays on your device. That makes it a good fit for HIPAA-conscious workflows, but compliance is ultimately about your full setup; we're not a Business Associate.",
+  },
+  {
+    q: "What if I uninstall? Do I lose everything?",
+    a: "Uninstalling clears local storage, so yes. Export anything important first — there's also a one-click JSON backup in settings if you want to keep a portable copy.",
+  },
+];
+
 export default function Faq() {
   return (
     <section id="faq" style={{ paddingTop: 0 }}>
       <div className="wrap">
         <div className="section-head">
-          <div>
-            <div className="kicker">FAQ</div>
-            <h2>Questions people ask before installing.</h2>
-          </div>
-          <p>
-            If the answer you&apos;re looking for isn&apos;t here, email the
-            maintainer — a human replies.
-          </p>
+          <div className="kicker">questions before you click install</div>
+          <h2>
+            Reasonable things <em>to wonder about.</em>
+          </h2>
         </div>
 
-        <div className="faq-grid">
-          <div>
-            <details open>
+        <div className="faq">
+          {items.map((it, idx) => (
+            <details key={idx} open={it.open}>
               <summary>
-                Is it really free? What&apos;s the catch?
+                {it.q}
                 <span className="plus">+</span>
               </summary>
-              <p>
-                Free forever, no premium tier, no locked exports, no seat
-                limits. Trackr is a side-project built by one developer — the
-                only &quot;catch&quot; is that support is best-effort email.
-              </p>
+              <p>{it.a}</p>
             </details>
-            <details>
-              <summary>
-                Does it work on every video platform?
-                <span className="plus">+</span>
-              </summary>
-              <p>
-                Today, Trackr tracks Google Meet. Support for other calling
-                tools is on the roadmap — vote for yours on the issues page.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Do participants know they&apos;re being tracked?
-                <span className="plus">+</span>
-              </summary>
-              <p>
-                Trackr only reads the participant list your browser already
-                sees — the same names shown in the meeting UI. It doesn&apos;t
-                record audio, video, or private identifiers. Even so, we
-                recommend letting people know you&apos;re keeping attendance,
-                same as you would in a physical room.
-              </p>
-            </details>
-          </div>
-          <div>
-            <details>
-              <summary>
-                Can I edit attendance after the fact?
-                <span className="plus">+</span>
-              </summary>
-              <p>
-                Yes. Rename meetings, correct names, add notes, and toggle
-                presence for anyone who joined on the phone. Edits live
-                alongside the raw log — nothing is destructive.
-              </p>
-            </details>
-            <details>
-              <summary>
-                What if I uninstall Trackr?<span className="plus">+</span>
-              </summary>
-              <p>
-                Your data is stored in the browser&apos;s local storage, so
-                uninstalling removes it. Export anything important first. A
-                JSON backup option lives in the dashboard settings.
-              </p>
-            </details>
-            <details>
-              <summary>
-                Works with school / enterprise accounts?
-                <span className="plus">+</span>
-              </summary>
-              <p>
-                Yes — Trackr is a client-side extension, so it inherits
-                whatever account you&apos;re already signed into. No admin
-                keys or OAuth scopes required.
-              </p>
-            </details>
-          </div>
+          ))}
         </div>
       </div>
     </section>
