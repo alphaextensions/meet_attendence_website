@@ -9,7 +9,6 @@ import Privacy from "./components/Privacy";
 import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
 import Footer from "./components/Footer";
-import Tweaks from "./components/Tweaks";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
       <Faq />
       <FinalCta />
       <Footer />
-      <Tweaks />
     </>
   );
 }
