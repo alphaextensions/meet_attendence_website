@@ -1,13 +1,15 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer>
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <div className="brand">
+            <Link href="/" className="brand">
               <span className="brand-mark"></span>
               <span>Trackr</span>
-            </div>
+            </Link>
             <p
               style={{
                 color: "var(--ink-2)",
@@ -23,16 +25,18 @@ export default function Footer() {
             <h5>Product</h5>
             <ul>
               <li>
-                <a href="#features">Features</a>
+                <a href="/#features">Features</a>
               </li>
               <li>
-                <a href="#how">How it works</a>
+                <a href="/#how">How it works</a>
               </li>
               <li>
-                <a href="#faq">FAQ</a>
+                <Link href="/google-meet-attendance-tracker-chrome-extension">
+                  Chrome extension
+                </Link>
               </li>
               <li>
-                <a href="#">Changelog</a>
+                <a href="/#faq">FAQ</a>
               </li>
             </ul>
           </div>
@@ -40,30 +44,37 @@ export default function Footer() {
             <h5>Made for</h5>
             <ul>
               <li>
-                <a href="#">Teachers</a>
+                <Link href="/google-meet-attendance-for-teachers">Teachers</Link>
               </li>
               <li>
-                <a href="#">Course creators</a>
+                <Link href="/for-course-creators">Course creators</Link>
               </li>
               <li>
-                <a href="#">Therapists</a>
+                <Link href="/for-therapists">Therapists</Link>
               </li>
               <li>
-                <a href="#">Coaches</a>
+                <Link href="/for-coaches">Coaches</Link>
+              </li>
+              <li>
+                <Link href="/for-team-leads">Team leads</Link>
               </li>
             </ul>
           </div>
           <div>
-            <h5>Talk to us</h5>
+            <h5>Learn</h5>
             <ul>
               <li>
-                <a href="#">Email</a>
+                <Link href="/blog">Blog</Link>
               </li>
               <li>
-                <a href="#">Report a bug</a>
+                <Link href="/blog/how-to-track-attendance-in-google-meet">
+                  Track Meet attendance
+                </Link>
               </li>
               <li>
-                <a href="#">Feature requests</a>
+                <Link href="/blog/meeting-attendance-sheet-template">
+                  Free attendance sheet
+                </Link>
               </li>
             </ul>
           </div>
