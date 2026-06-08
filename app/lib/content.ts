@@ -50,7 +50,7 @@ export const landingPages: LandingMeta[] = [
   {
     path: "/for-course-creators",
     label: "For course creators",
-    title: "Google Meet Attendance for Course Creators & Cohorts",
+    title: "Google Meet Attendance for Course Creators",
     heading: "See which students will finish your cohort — before they ghost",
     description:
       "Track live Google Meet attendance across every cohort session, spot at-risk students early, and export straight to your gradebook. Free.",
@@ -61,7 +61,7 @@ export const landingPages: LandingMeta[] = [
   {
     path: "/for-therapists",
     label: "For therapists",
-    title: "Google Meet Attendance for Therapists & Group Sessions",
+    title: "Google Meet Attendance for Therapists",
     heading: "Attendance records for teletherapy that never leave your computer",
     description:
       "A local-only Google Meet attendance tracker for therapists: monthly attendance logs for billing and intake, no audio, no video, no cloud.",
@@ -72,7 +72,7 @@ export const landingPages: LandingMeta[] = [
   {
     path: "/for-coaches",
     label: "For coaches",
-    title: "Google Meet Attendance for Coaches & Group Programs",
+    title: "Google Meet Attendance for Coaches",
     heading: "Know who's showing up to the work — and who needs a nudge",
     description:
       "Trackr quietly logs who attends your Google Meet coaching calls so you can spot drop-off, follow up, and keep your group accountable. Free.",
@@ -83,7 +83,7 @@ export const landingPages: LandingMeta[] = [
   {
     path: "/for-team-leads",
     label: "For team leads",
-    title: "Google Meet Attendance for Team Leads & Managers",
+    title: "Google Meet Attendance for Team Leads",
     heading: "Stop doing attendance archaeology after every stakeholder call",
     description:
       "Per-meeting Google Meet attendance for team leads: who actually joined, who rejoined, who missed — exported for the next governance review.",
@@ -94,7 +94,7 @@ export const landingPages: LandingMeta[] = [
   {
     path: "/google-meet-attendance-tracker-chrome-extension",
     label: "Chrome extension",
-    title: "Google Meet Attendance Tracker Chrome Extension (Free Install)",
+    title: "Google Meet Attendance Tracker Chrome Extension",
     heading: "The Google Meet attendance tracker Chrome extension",
     description:
       "Install the free Trackr Chrome extension and it auto-tracks Google Meet attendance — joins, leaves, late arrivals — with CSV, Sheets & PDF export.",
@@ -107,7 +107,7 @@ export const landingPages: LandingMeta[] = [
 export const blogPosts: PostMeta[] = [
   {
     path: "/blog/how-to-track-attendance-in-google-meet",
-    title: "How to Track Attendance in Google Meet — Step-by-Step (2026)",
+    title: "How to Track Attendance in Google Meet (2026)",
     heading: "How to track attendance in Google Meet (step-by-step guide)",
     excerpt:
       "Every way to take attendance in a Google Meet — the built-in report, manual methods, and the one-click extension — compared.",
@@ -155,7 +155,7 @@ export const blogPosts: PostMeta[] = [
   },
   {
     path: "/blog/teams-meeting-attendance-report",
-    title: "Teams Meeting Attendance Report: The Complete Guide",
+    title: "Teams Meeting Attendance Report: Full Guide",
     heading: "Teams meeting attendance report: the complete guide",
     excerpt:
       "Everything the Microsoft Teams attendance report does — download, read, automate, and where it falls short.",
@@ -171,7 +171,7 @@ export const blogPosts: PostMeta[] = [
   },
   {
     path: "/blog/meeting-attendance-sheet-template",
-    title: "Meeting Attendance Sheet (Free Template) — Google Sheets & Excel",
+    title: "Meeting Attendance Sheet Template (Free)",
     heading: "Meeting attendance sheet: a free template (and how to automate it)",
     excerpt:
       "Grab a free meeting attendance sheet for Google Sheets and Excel — then let an extension fill it in for you.",
@@ -187,7 +187,7 @@ export const blogPosts: PostMeta[] = [
   },
   {
     path: "/blog/proof-of-attendance-online-recovery-group-sessions",
-    title: "Proof of Attendance for Online Recovery & Group Sessions",
+    title: "Proof of Attendance for Online Recovery Meetings",
     heading: "Proof of attendance for online recovery & group sessions",
     excerpt:
       "How facilitators of online AA/NA and group sessions can produce trustworthy, private proof of attendance.",
@@ -203,7 +203,7 @@ export const blogPosts: PostMeta[] = [
   },
   {
     path: "/blog/best-ways-to-track-online-meeting-attendance-2026",
-    title: "Best Ways to Track Online Meeting Attendance in 2026",
+    title: "Track Online Meeting Attendance: 2026 Guide",
     heading: "The best ways to track online meeting attendance in 2026",
     excerpt:
       "A roundup of attendance methods across Google Meet, Zoom, and Teams — and how to pick the right one.",
@@ -219,7 +219,7 @@ export const blogPosts: PostMeta[] = [
   },
   {
     path: "/blog/google-meet-attendance-tracker",
-    title: "Google Meet Attendance Tracker: The Complete 2026 Guide",
+    title: "Google Meet Attendance Tracker: Complete Guide",
     heading: "Google Meet attendance tracker: the complete guide",
     excerpt:
       "What a Google Meet attendance tracker is, your options, and how to choose one that fits how you actually work.",

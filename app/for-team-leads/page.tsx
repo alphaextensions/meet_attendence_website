@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const faq: FaqItem[] = [
   {
     q: "Does Google Meet track attendance for managers automatically?",
-    a: "Only on certain paid Workspace tiers, and an admin has to enable the attendance report first. If you&apos;re running stakeholder calls on a mixed bag of accounts — or you want rejoins and a clean per-meeting export — Trackr handles it without waiting on IT.",
+    a: "Only on certain paid Workspace tiers, and an admin has to enable the attendance report first. If you’re running stakeholder calls on a mixed bag of accounts — or you want rejoins and a clean per-meeting export — Trackr handles it without waiting on IT.",
   },
   {
     q: "Can I see who rejoined a call after dropping out?",
@@ -34,11 +34,11 @@ const faq: FaqItem[] = [
   },
   {
     q: "Can I rename the cryptic Meet codes into something the report can use?",
-    a: "Absolutely. Rename &quot;abc-defg-hij&quot; to &quot;Steering Cmte · Q2&quot; or &quot;Vendor Onboarding — Week 3,&quot; fix nicknames, and Trackr remembers it for next time. Your governance PDF reads like a record, not a string of random letters.",
+    a: "Absolutely. Rename “abc-defg-hij” to “Steering Cmte · Q2” or “Vendor Onboarding — Week 3,” fix nicknames, and Trackr remembers it for next time. Your governance PDF reads like a record, not a string of random letters.",
   },
   {
     q: "Do I need a license for every person on the team?",
-    a: "No. There&apos;s no per-seat SaaS pricing and no admin rollout. Whoever runs the meeting installs the free extension, and that&apos;s it — the attendance is captured on their machine for their calls.",
+    a: "No. There’s no per-seat SaaS pricing and no admin rollout. Whoever runs the meeting installs the free extension, and that’s it — the attendance is captured on their machine for their calls.",
   },
 ];
 

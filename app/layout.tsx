@@ -30,7 +30,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} – Free Google Meet Attendance Tracker (Chrome Extension)`,
+    default: `${SITE_NAME} – Free Google Meet Attendance Tracker (Chrome)`,
     template: `%s · ${SITE_NAME}`,
   },
   description:
