@@ -4,6 +4,9 @@
 export const SITE_URL = "https://newbigtools.com";
 export const SITE_NAME = "Trackr";
 
+// Shown as the "last updated" date on articles and used as schema dateModified.
+export const LAST_UPDATED = "2026-06-08";
+
 export const CHROME_URL =
   "https://chromewebstore.google.com/detail/trackr-meet-attendance-tr/kpoenffbfhbnabeibidmmiagjmopeajk";
 

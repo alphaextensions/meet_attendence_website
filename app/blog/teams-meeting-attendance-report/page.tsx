@@ -5,7 +5,10 @@ import Breadcrumbs from "../../components/Breadcrumbs";
 import CtaBand from "../../components/CtaBand";
 import RelatedPosts from "../../components/RelatedPosts";
 import JsonLd from "../../components/JsonLd";
-import { CHROME_URL } from "../../lib/site";
+import QuickAnswer from "../../components/QuickAnswer";
+import KeyTakeaways from "../../components/KeyTakeaways";
+import { PostHero, StepFlow, AnnotatedPanel } from "../../components/Figures";
+import { CHROME_URL, LAST_UPDATED } from "../../lib/site";
 import { blogPosts } from "../../lib/content";
 import {
   articleSchema,
@@ -33,19 +36,19 @@ export const metadata: Metadata = {
 const faq: FaqItem[] = [
   {
     q: "How long is the Teams attendance report available to download?",
-    a: "Inside the meeting, the live attendance tab is only there while the call is running. The downloadable post-meeting report is attached to the meeting event in your Teams calendar and chat, and organizers can usually retrieve it for several weeks afterward. The exact retention is set by your admin, so export and save the CSV somewhere permanent if you need a long-term record.",
+    a: "The live attendance tab is only there while the call is running. The downloadable post-meeting report appears about five minutes after the meeting ends, attached to the meeting event and its chat in Teams. Microsoft does not publish a fixed retention window for standard meetings, and if the organizer leaves the organization the report is permanently deleted — so download and archive the CSV yourself if you need a long-term record.",
   },
   {
     q: "Why can't I see the attendance report in my Teams meeting?",
-    a: "The most common reason is that an administrator has turned the engagement report off in the Teams admin center meeting policy (the AllowEngagementReport setting). Only the organizer and co-organizers can see the report, it does not appear for ad-hoc calls in some configurations, and policy changes can take a day or two to apply to your account. If you are the organizer and still see nothing, ask your IT admin to confirm the policy.",
+    a: "The most common reason is that an administrator turned the report off in the Teams admin center meeting policy (the Attendance and engagement report setting, AllowEngagementReport in PowerShell). Only organizers and co-organizers can open the report. Co-organizers see it only for Teams-scheduled events, not Outlook-created or channel meetings. Policy changes can also take a few hours to a day to apply to your account.",
   },
   {
     q: "Does the Teams attendance report show how long each person stayed?",
-    a: "Yes. The downloaded report lists a first-join time, a last-leave time, and a total in-meeting duration for every participant, plus a separate action log of each individual join and leave event. That makes it easy to spot people who dropped and rejoined or who left early.",
+    a: "Yes. The downloaded report lists a first-join time, a last-leave time, and a total in-meeting duration for every participant, plus a detailed log of each individual join and leave event. That makes it easy to spot people who dropped and rejoined or who left early. It now also includes an engagement section covering reactions, raised hands, camera and mic use, and Q&A.",
   },
   {
     q: "Is there an equivalent attendance report for Google Meet?",
-    a: "Google Meet has a built-in attendance report on some paid Workspace and Education editions, but it is far more limited and unavailable on free accounts. For full, automatic attendance on any Google Meet account, a free extension like Trackr produces a similar report — names, join and leave times, durations, and exports — without an admin policy.",
+    a: "Google Meet has a built-in attendance report on some paid Workspace and Education editions, but it is more limited and unavailable on free accounts. For full, automatic attendance on any Google Meet account, a free extension like Trackr produces a similar report — names, join and leave times, durations, and exports — without an admin policy.",
   },
 ];
 
@@ -59,6 +62,7 @@ export default function Post() {
             description: meta.description,
             path: meta.path,
             datePublished: meta.date,
+            dateModified: LAST_UPDATED,
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -83,47 +87,92 @@ export default function Post() {
             <span className="eyebrow">complete guide</span>
             <h1>{meta.heading}</h1>
             <div className="meta-line">
-              <span>Updated June 2026</span>
+              <span>Updated June 8, 2026</span>
               <span className="dot" />
               <span>{meta.readMins} min read</span>
+              <span className="dot" />
+              <span>By the Trackr team</span>
             </div>
           </div>
         </div>
 
         <div className="wrap article-wrap prose">
+          <QuickAnswer>
+            <p>
+              The <strong>Teams meeting attendance report</strong> is the
+              built-in record of who joined a call, when they arrived, and how
+              long they stayed. Organizers download it during the meeting from
+              the Participants pane, or after it ends from the meeting&apos;s
+              Attendance tab as a CSV file.
+            </p>
+          </QuickAnswer>
+
+          <KeyTakeaways
+            items={[
+              <>
+                It is now a unified <strong>attendance + engagement report</strong>
+                {" "}
+                — join and leave times, durations, plus reactions, raised hands,
+                camera, mic, and Q&amp;A activity.
+              </>,
+              <>
+                Download it live from <strong>People &rarr; More actions &rarr;
+                Download attendance list</strong>, or roughly five minutes after
+                the call ends from the <strong>Attendance</strong> tab.
+              </>,
+              <>
+                Only <strong>organizers and co-organizers</strong> can open it;
+                an admin policy must allow it, and it is on by default.
+              </>,
+              <>
+                Calls over <strong>120 participants</strong> show only some
+                attendees in the during-meeting view — the post-meeting CSV is
+                the complete record.
+              </>,
+            ]}
+          />
+
+          <PostHero
+            tag="Microsoft Teams"
+            title={<>Who joined, when, and how long they stayed</>}
+            rows={[
+              { name: "Priya Sharma", state: "ok" },
+              { name: "Marco Bianchi", state: "late" },
+              { name: "Dana Olsson", state: "ok" },
+              { name: "Guest (anonymous)", state: "no" },
+            ]}
+            accent="sky"
+            ariaLabel="Illustration of a Teams attendance report listing attendees with on-time, late, and absent states"
+          />
+
           <p className="lead">
-            The <strong>Teams meeting attendance report</strong> is the
-            built-in record Microsoft Teams keeps of who joined a call, when
-            they arrived, and how long they stayed. It&apos;s genuinely useful
-            once you know where it lives — but it also has a few rules and blind
-            spots that trip people up. This guide covers downloading it during
-            and after a meeting, reading every column, turning it on org-wide,
-            and where it falls short.
+            The <strong>Teams meeting attendance report</strong> is genuinely
+            useful once you know where it lives — but it also has a few rules and
+            blind spots that trip people up. This guide covers downloading it
+            during and after a meeting, what is actually inside, how admins turn
+            it on or off, and where it falls short.
           </p>
 
           <div className="toc">
             <div className="toc-h">On this page</div>
             <ul>
               <li>
-                <a href="#download">How to download the report</a>
+                <a href="#download">How do I download the report?</a>
               </li>
               <li>
-                <a href="#columns">Reading every column</a>
+                <a href="#contents">What&apos;s in the report?</a>
               </li>
               <li>
                 <a href="#tab-vs-report">Attendance tab vs. downloaded report</a>
               </li>
               <li>
-                <a href="#admin">Enabling it org-wide (admin)</a>
+                <a href="#admin">How do admins turn the report on or off?</a>
               </li>
               <li>
-                <a href="#retention">Retention &amp; where the file lives</a>
+                <a href="#limits">What are the limits?</a>
               </li>
               <li>
-                <a href="#limits">Limitations</a>
-              </li>
-              <li>
-                <a href="#compare">Attendance tab vs. report vs. third-party</a>
+                <a href="#compare">Tab vs. report vs. third-party</a>
               </li>
               <li>
                 <a href="#faq">FAQ</a>
@@ -131,178 +180,222 @@ export default function Post() {
             </ul>
           </div>
 
-          <h2 id="download">How to download the attendance report</h2>
+          <h2 id="download">How do I download the Teams attendance report?</h2>
           <p>
-            There are two moments you can grab attendance from Teams, and they
-            behave differently.
+            Open the meeting&apos;s <strong>Attendance</strong> tab and click
+            Download — that is the short version. There are two moments you can
+            grab attendance, and they behave differently.
           </p>
           <p>
-            <strong>During the meeting</strong> — open the{" "}
-            <strong>People</strong> panel from the meeting controls, click the
-            three-dot <em>More actions</em> menu at the top of the panel, and
-            choose <strong>Download attendance</strong>. Teams saves a CSV of
-            everyone who has joined so far straight to your Downloads folder.
-            You can do this repeatedly as the call goes on.
+            <strong>During the meeting</strong> — in the meeting controls, open{" "}
+            <strong>People</strong> to reveal the Participants pane, click the
+            three-dot <em>More actions</em> menu at the top, and choose{" "}
+            <strong>Download attendance list</strong>. Teams saves a CSV of
+            everyone who has joined so far. You can repeat this as the call goes
+            on, and it gives you a live, running snapshot.
           </p>
           <p>
-            <strong>After the meeting</strong> — go to your Teams{" "}
-            <strong>Calendar</strong>, open the meeting event (or its chat),
-            and select the <strong>Attendance</strong> tab. From there you can
-            view a summary and download the full report as a CSV. For recurring
-            meetings, each occurrence has its own separate report. Only the
-            organizer and co-organizers can see and download it.
+            <strong>After the meeting</strong> — about five minutes after the
+            call ends, open the meeting (or its <strong>Chat</strong>), select
+            the <strong>Attendance</strong> tab, and Download. The file is a{" "}
+            <code>.csv</code>. For <strong>webinars</strong>, the path differs:
+            go to <strong>Calendar &rarr; select the webinar &rarr; View event
+            &rarr; Manage event &rarr; Attendance tab &rarr; Download</strong>.
+            For recurring meetings, each occurrence has its own report.
           </p>
+
+          <StepFlow
+            steps={[
+              {
+                title: "Open People",
+                desc: "In the meeting controls, click People to show the Participants pane.",
+              },
+              {
+                title: "More actions",
+                desc: "Click the three-dot menu (…) at the top of the pane.",
+              },
+              {
+                title: "Download attendance list",
+                desc: "Teams saves a live CSV of everyone who has joined so far.",
+              },
+              {
+                title: "After it ends",
+                desc: "Five minutes later, the meeting's Attendance tab holds the complete CSV.",
+              },
+            ]}
+            caption="Downloading attendance during a meeting, then collecting the complete report after it ends."
+            accent="sky"
+            ariaLabel="Four-step flow showing how to download the Teams attendance report during and after a meeting"
+          />
+
           <div className="tip">
             <span className="tip-ic">!</span>
             <p>
               The in-call download captures attendance <em>up to that moment</em>
               . The post-meeting report is the complete, final record — including
-              everyone&apos;s last-leave time — so it&apos;s the one you want for
-              an official log.
+              everyone&apos;s last-leave time and the full engagement section —
+              so it&apos;s the one you want for an official log.
             </p>
           </div>
 
-          <h2 id="columns">Reading every column in the report</h2>
+          <h2 id="contents">What&apos;s in the report?</h2>
           <p>
-            The downloaded CSV has two parts: a summary block at the top, then a
-            participant table. Here&apos;s what each field means.
+            For every attendee, the report records a <strong>first-join
+            time</strong>, a <strong>last-leave time</strong>, and a total{" "}
+            <strong>in-meeting duration</strong>, alongside their role and a
+            detailed log of each individual join and leave event. If someone
+            dropped and rejoined, the duration sums all their sessions, so it can
+            be shorter than the gap between first join and last leave.
           </p>
-          <ul>
-            <li>
-              <strong>Name</strong> — the display name the person used in the
-              meeting. Guests appear with whatever name they typed.
-            </li>
-            <li>
-              <strong>First join</strong> — the timestamp of their earliest
-              join. Compare this to the scheduled start to flag late arrivals.
-            </li>
-            <li>
-              <strong>Last leave</strong> — the timestamp of their final exit.
-              Compare to the end time to catch early leavers.
-            </li>
-            <li>
-              <strong>In-meeting duration</strong> — total time actually
-              connected. If someone dropped and rejoined, this sums all their
-              sessions, so it can be shorter than the gap between first join and
-              last leave.
-            </li>
-            <li>
-              <strong>Role</strong> — Organizer, Presenter, or Attendee, as set
-              in the meeting.
-            </li>
-            <li>
-              <strong>Participant ID (UPN)</strong> — the user principal name or
-              internal identifier Teams uses to distinguish accounts.
-            </li>
-            <li>
-              <strong>Email</strong> — the address tied to the account, where
-              one is available (often blank for anonymous guests).
-            </li>
-            <li>
-              <strong>Action</strong> — in the detailed activity rows, each line
-              is a <em>Joined</em> or <em>Left</em> event with its own
-              timestamp, so you can reconstruct exactly when each person came and
-              went.
-            </li>
-          </ul>
+          <p>
+            Microsoft has merged attendance with engagement into a single{" "}
+            <strong>attendance + engagement report</strong> that now spans
+            meetings, webinars, and town halls. Beyond timing, the engagement
+            section counts how many people <strong>unmuted</strong>, turned on
+            their <strong>camera</strong>, <strong>raised a hand</strong>, used
+            each <strong>reaction</strong>, and participated in{" "}
+            <strong>Q&amp;A</strong>. Identity fields such as a name and email
+            appear where available, though anonymous guests are often blank.
+          </p>
+          <p>
+            Microsoft does not publish verbatim CSV column headers for standard
+            meetings, so treat the fields above as a description of what you get
+            rather than an exact header list. (Fixed headers like Session Id or
+            Participant Id exist only for the separate live-event engagement
+            report, which is a different feature.)
+          </p>
+
+          <AnnotatedPanel
+            title="Attendance + engagement report"
+            badge="CSV"
+            rows={[
+              { name: "Name", meta: "display name" },
+              { name: "First join", meta: "09:58" },
+              { name: "Last leave", meta: "11:02" },
+              { name: "In-meeting duration", meta: "1h 04m" },
+              { name: "Engagement", meta: "camera · raised hand · Q&A" },
+            ]}
+            legend={[
+              {
+                title: "Name",
+                desc: "The display name each person used; guests show whatever they typed.",
+              },
+              {
+                title: "First join",
+                desc: "Earliest join time — compare to the start to flag late arrivals.",
+              },
+              {
+                title: "Last leave",
+                desc: "Final exit time — compare to the end to catch early leavers.",
+              },
+              {
+                title: "In-meeting duration",
+                desc: "Total connected time, summed across any rejoins.",
+              },
+              {
+                title: "Engagement",
+                desc: "Counts of unmutes, camera-on, raised hands, reactions, and Q&A.",
+              },
+            ]}
+            caption="What the unified attendance and engagement report captures per attendee. Field names are descriptive — Microsoft does not publish exact headers for standard meetings."
+            accent="leaf"
+            ariaLabel="Annotated mock of a Teams attendance and engagement report with a numbered legend explaining each field"
+          />
 
           <h2 id="tab-vs-report">
-            The in-meeting attendance tab vs. the post-meeting report
+            The in-meeting attendance tab vs. the downloaded report
           </h2>
           <p>
             These two are easy to confuse. The{" "}
-            <strong>in-meeting attendance tab</strong> (the live People panel and
-            its mid-call download) is a snapshot of the call as it&apos;s
-            happening — handy for a quick headcount, but incomplete because the
-            meeting isn&apos;t over yet.
+            <strong>in-meeting attendance tab</strong> gives a live, running
+            summary of the call as it&apos;s happening — handy for a quick
+            headcount, but incomplete because the meeting isn&apos;t over yet.
           </p>
           <p>
-            The <strong>post-meeting attendance report</strong> is generated when
-            the call ends and is stored against the meeting event. It includes
-            final leave times, accurate total durations, and the full join/leave
-            activity log. If you&apos;re keeping attendance for a class, a
-            compliance record, or a billing log, always use the post-meeting
-            report rather than the live snapshot. For a broader walkthrough of
-            finding it, see{" "}
+            The <strong>downloaded post-meeting report</strong> is the complete
+            record. It includes final leave times, accurate total durations, the
+            full join/leave activity log, and the engagement section. If
+            you&apos;re keeping attendance for a class, a compliance record, or a
+            billing log, always use the post-meeting report rather than the live
+            snapshot. For a broader walkthrough of finding it, see{" "}
             <a href="/blog/who-attended-microsoft-teams-meeting">
               how to see who attended a Microsoft Teams meeting
             </a>
             .
           </p>
 
-          <h2 id="admin">Enabling the report org-wide (for admins)</h2>
+          <h2 id="admin">How do admins turn the report on or off?</h2>
           <p>
-            If organizers in your tenant don&apos;t see an attendance option at
-            all, it&apos;s almost always a policy setting. An administrator
-            controls this from the <strong>Teams admin center</strong>:
+            Admins control the report from a meeting policy in the{" "}
+            <strong>Teams admin center</strong>, and it is{" "}
+            <strong>on by default</strong>. If organizers in your tenant
+            don&apos;t see an attendance option at all, it&apos;s almost always
+            this policy:
           </p>
           <ol>
             <li>
-              Go to <strong>Meetings → Meeting policies</strong> and open the
-              policy assigned to your users (Global, or a custom policy).
+              Go to <strong>Meetings &rarr; Meeting policies</strong> and open
+              the policy assigned to your users (Global, or a custom policy).
             </li>
             <li>
-              Find the <strong>Attendance and engagement report</strong> setting
-              — internally this is the{" "}
-              <strong>AllowEngagementReport</strong> control.
+              In the <strong>Meeting scheduling</strong> section, find the{" "}
+              <strong>Attendance and engagement report</strong> setting. The
+              options are <em>On, but organizers can turn it off</em> (the
+              default), <em>Off</em>, and <em>On</em>.
             </li>
             <li>
-              Set it to turn attendance reports on, and choose whether they
-              include identifying details for anonymous and guest participants.
+              Use the related <strong>Include attendees in the report</strong>{" "}
+              and <strong>Attendee information</strong> settings to control
+              whether participant identities are listed.
             </li>
             <li>Save the policy and assign it to the relevant users or groups.</li>
           </ol>
           <p>
-            Admins who prefer PowerShell can set the same value with{" "}
-            <code>Set-CsTeamsMeetingPolicy -AllowEngagementReport Enabled</code>.
-            Policy changes can take a few hours to a day or two to propagate, so
-            don&apos;t expect the report to appear instantly after flipping it
-            on.
+            In PowerShell the control is unchanged — it is still{" "}
+            <code>-AllowEngagementReport</code> on{" "}
+            <code>Set-CsTeamsMeetingPolicy</code>, accepting{" "}
+            <code>Enabled</code>, <code>Disabled</code>, or{" "}
+            <code>ForceEnabled</code>. Admins can also view participant details
+            within 24 hours through the admin center, but they cannot open a
+            report for a meeting they did not organize. Policy changes can take a
+            few hours to a day to propagate.
           </p>
+          <div className="tip">
+            <span className="tip-ic">!</span>
+            <p>
+              An April 1, 2026 licensing change moved some report features that
+              were previously part of Teams Premium into Teams Enterprise. That
+              rollout is still in progress, so exactly which features you see can
+              depend on your license and rollout stage.
+            </p>
+          </div>
 
-          <h2 id="retention">Retention &amp; where the file lives</h2>
+          <h2 id="limits">What are the limits?</h2>
           <p>
-            The post-meeting report isn&apos;t emailed to you the way some other
-            platforms do it. It lives <strong>inside Teams</strong>, attached to
-            the meeting event in your calendar and surfaced in the meeting chat.
-            From the Attendance tab you download it as a CSV to your own device.
-          </p>
-          <p>
-            How long it stays retrievable inside Teams depends on your
-            organization&apos;s configuration, but it is not permanent — older
-            reports eventually age out. The reliable move is to{" "}
-            <strong>download and archive the CSV yourself</strong> right after
-            each meeting if the record matters, rather than relying on Teams to
-            keep it forever.
-          </p>
-
-          <h2 id="limits">Limitations to know about</h2>
-          <p>
-            The report is solid for standard internal meetings, but watch for
-            these gaps:
+            The report is solid for standard meetings, but watch for these gaps:
           </p>
           <ul>
             <li>
-              <strong>Large meetings</strong> — very large calls and broadcasts
-              may cap the attendance detail or split it, so the report
-              isn&apos;t always exhaustive for huge audiences.
+              <strong>Over 120 participants</strong> — the during-meeting report
+              shows only <em>some</em> attendees on large calls. The
+              post-meeting report is still complete, so rely on that one for big
+              audiences.
             </li>
             <li>
-              <strong>Webinars vs. standard meetings</strong> — Teams webinars
-              have their own registration and attendance reporting that differs
-              from the standard meeting report; the columns and export flow
-              aren&apos;t identical.
-            </li>
-            <li>
-              <strong>Guests &amp; anonymous joiners</strong> — external guests
-              and anonymous participants may show with limited or missing email
-              and identity fields, and whether they appear at all can be governed
-              by the same admin policy.
+              <strong>View-only and lobby users excluded</strong> — view-only
+              attendees and anyone left un-admitted in the lobby do not appear in
+              the report.
             </li>
             <li>
               <strong>Organizer-only access</strong> — attendees can&apos;t pull
-              the report, and if the original organizer is unavailable, retrieval
-              can be awkward.
+              the report. Co-organizers can, but only for Teams-scheduled events
+              — not Outlook-created or channel meetings.
+            </li>
+            <li>
+              <strong>Deleted with the organizer</strong> — if the organizer
+              leaves the organization, the report is permanently deleted.
+              Microsoft does not state a fixed numeric retention window for
+              standard meetings, so don&apos;t assume one.
             </li>
             <li>
               <strong>No cross-meeting view</strong> — there&apos;s no built-in
@@ -332,7 +425,7 @@ export default function Post() {
               </tr>
               <tr>
                 <td>
-                  <b>Full join/leave activity log</b>
+                  <b>Complete on 120+ calls</b>
                 </td>
                 <td className="no">Partial</td>
                 <td className="yes">Yes</td>
@@ -399,6 +492,12 @@ export default function Post() {
           </p>
 
           <h2 id="faq">Frequently asked questions</h2>
+          <p className="muted" style={{ fontSize: "0.9em" }}>
+            These answers carry FAQ structured data. Google retired FAQ rich
+            results in May 2026, so this won&apos;t add stars to a search
+            listing — we keep it because AI answer engines still read it to lift
+            clean, sourced answers.
+          </p>
           <div className="faq" style={{ maxWidth: "none" }}>
             {faq.map((it, i) => (
               <details key={i} open={i === 0}>

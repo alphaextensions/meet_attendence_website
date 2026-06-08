@@ -58,6 +58,35 @@ then create `app/blog/<slug>/page.tsx` modelled on
 `app/blog/how-to-track-attendance-in-google-meet/page.tsx`. Sitemap + index update
 themselves.
 
+### Research, AEO & images pass (June 2026)
+
+Every post was fact-checked against primary sources (Google Meet Help, Microsoft
+Learn/Support, Zoom Help Center) and rewritten for **answer-engine optimization**:
+
+- **Answer-first:** a `QuickAnswer` box (40–55 word direct answer) sits under each
+  H1; H2s are phrased as the literal questions users ask; each section leads with
+  a one-to-two sentence answer.
+- **Scannability:** a `KeyTakeaways` (TL;DR) box near the top, comparison tables,
+  and lists.
+- **On-brand figures (no image files):** `PostHero`, `StepFlow`, and
+  `AnnotatedPanel` are code-drawn SVG/CSS diagrams with `role="img"` + aria-label +
+  `<figcaption>` for accessibility and context. Each post also has its own
+  **generated 1200×630 share card** (`app/blog/<slug>/opengraph-image.tsx`).
+- **Freshness:** `dateModified` is wired to `LAST_UPDATED` in `app/lib/site.ts`
+  and shown as "Updated June 8, 2026 · By the Trackr team".
+
+Key fact corrections applied: the Google Meet "5+ participants" rule was retired in
+2022 (now 2+ for Education, no minimum for business) and the report is an emailed
+**Google Sheets** file; Zoom's **free plan has no Usage reports** (15-month
+retention); Teams' admin toggle is **"Attendance and engagement report"** and the
+>120-participant in-meeting limit; the attendance-sheet formula uses an explicit
+`COUNTIF`-over-`COUNTIF` denominator instead of fragile `COUNTA`.
+
+> **FAQ rich-results caveat:** Google fully deprecated FAQ rich results
+> (effective 2026-05-07). The `FAQPage` markup is kept because it stays
+> machine-readable for AI answer engines/LLMs — but do **not** expect FAQ rich
+> snippets in Google Search.
+
 ---
 
 ## Phase 4 — Authority & link building ⏳ (off-site — do manually)
